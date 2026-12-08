@@ -1,0 +1,60 @@
+[
+  {
+    "experiment": "DummyClassifier",
+    "val_roc_auc_mean": 0.5,
+    "val_f1_mean": 0.0,
+    "val_accuracy_mean": 0.5277,
+    "source": "loaded_results"
+  },
+  {
+    "experiment": "LogisticRegression_L1",
+    "val_roc_auc_mean": 0.5343,
+    "val_f1_mean": 0.296,
+    "val_accuracy_mean": 0.5376,
+    "source": "loaded_results"
+  },
+  {
+    "experiment": "LogisticRegression_PCA",
+    "val_roc_auc_mean": 0.5098,
+    "val_f1_mean": 0.286,
+    "val_accuracy_mean": 0.5241,
+    "source": "loaded_results",
+    "val_roc_auc_std": 0.0049,
+    "train_roc_auc_mean": 0.5363,
+    "roc_auc_gap": 0.0265,
+    "val_f1_std": 0.0085,
+    "train_f1_mean": 0.3051,
+    "f1_gap": 0.0191,
+    "val_accuracy_std": 0.0036,
+    "train_accuracy_mean": 0.5356,
+    "accuracy_gap": 0.0114
+  },
+  {
+    "experiment": "DecisionTree_Best",
+    "val_roc_auc_mean": 0.7209,
+    "val_f1_mean": 0.5975,
+    "val_accuracy_mean": 0.6583,
+    "source": "loaded_results"
+  },
+  {
+    "experiment": "RandomForest",
+    "val_roc_auc_mean": 0.9969,
+    "val_f1_mean": 0.9714,
+    "val_accuracy_mean": 0.9729,
+    "source": "loaded_results"
+  },
+  {
+    "experiment": "B2BNeuron_MLP",
+    "val_roc_auc_mean": 0.8299,
+    "val_f1_mean": 0.7351,
+    "val_accuracy_mean": 0.7526,
+    "source": "loaded_results"
+  },
+  {
+    "experiment": "XGBoost",
+    "val_roc_auc_mean": 0.9896,
+    "val_f1_mean": 0.9433,
+    "val_accuracy_mean": 0.9467,
+    "source": "loaded_results"
+  }
+]
