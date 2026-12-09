@@ -33,7 +33,7 @@ AUTOENCODER_PARAMS = {
     "hidden2": 60,
     "latent_dim": 50,
     "lr": 0.01,
-    "epochs": 10000,
+    "epochs": 200,
 }
 
 # B2BNeuron

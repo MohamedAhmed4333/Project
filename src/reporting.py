@@ -289,3 +289,51 @@ def plot_model_comparison(records: list[dict]) -> str | None:
     plt.close(fig)
     print(f"Saved plot -> {path}")
     return path
+
+
+def plot_metrics_summary_from_csv(csv_path: str | None = None) -> list[str]:
+    """Read experiment_results.csv directly and generate comparison and ranking plots."""
+    ensure_output_dirs()
+    if csv_path is None:
+        csv_path = os.path.join(RESULTS_DIR, "experiment_results.csv")
+    if not os.path.isfile(csv_path):
+        raise FileNotFoundError(f"Results CSV not found: {csv_path}")
+
+    df = pd.read_csv(csv_path)
+    records = [
+        {k: v for k, v in row.items() if pd.notna(v)}
+        for row in df.to_dict(orient="records")
+    ]
+    saved_paths = []
+
+    comp_path = plot_model_comparison(records)
+    if comp_path:
+        saved_paths.append(comp_path)
+
+    # Individual metric bar charts from CSV
+    df_sorted = df.sort_values(by="val_roc_auc_mean", ascending=True)
+    for col, title, color, fname in (
+        ("val_roc_auc_mean", "Validation ROC-AUC by Model", "#2b6cb0", "roc_auc_comparison.png"),
+        ("val_f1_mean", "Validation F1 Score by Model", "#38a169", "f1_comparison.png"),
+        ("val_accuracy_mean", "Validation Accuracy by Model", "#dd6b20", "accuracy_comparison.png"),
+    ):
+        if col not in df_sorted.columns:
+            continue
+        fig, ax = plt.subplots(figsize=(9.5, max(4, len(df_sorted) * 0.5)))
+        vals = df_sorted[col].fillna(0).values
+        bars = ax.barh(df_sorted["experiment"], vals, color=color, height=0.55)
+        for bar in bars:
+            w = bar.get_width()
+            ax.text(w + 0.01, bar.get_y() + bar.get_height() / 2, f"{w:.4f}", va="center", fontsize=8.5)
+        ax.set_xlim(0, 1.12)
+        ax.set_xlabel(title)
+        ax.set_title(title)
+        ax.grid(True, axis="x", alpha=0.3)
+        plt.tight_layout()
+        out_path = os.path.join(PLOTS_DIR, fname)
+        plt.savefig(out_path, dpi=150, bbox_inches="tight")
+        plt.close(fig)
+        print(f"Saved plot -> {out_path}")
+        saved_paths.append(out_path)
+
+    return saved_paths

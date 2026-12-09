@@ -347,7 +347,7 @@ def corss_validate_model(X_train, y_train, penalty='l1', c=1.0, n_folds = 5):
     return np.mean(cv_scores), np.std(cv_scores), cv_scores
 
 # PCA 
-
+# not good it gives us 95 feature
 def apply_pca(X_train, X_test, n_components = 0.95):
     print("\n" + "="*50)
     print("Apply PCA ....")

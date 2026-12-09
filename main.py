@@ -16,7 +16,7 @@ from src.models.experiments import (
     run_random_forest_experiment,
     run_xgboost_experiment,
 )
-from src.reporting import plot_model_comparison, save_results
+from src.reporting import plot_metrics_summary_from_csv, plot_model_comparison, save_results
 
 
 def parse_args():
@@ -52,12 +52,21 @@ def parse_args():
         action="store_true",
         help="Force retraining all models from scratch even if saved models exist.",
     )
+    parser.add_argument(
+        "--plots-only",
+        action="store_true",
+        help="Generate summary plots directly from outputs/results/experiment_results.csv without loading data or training.",
+    )
     return parser.parse_args()
 
 
 def main():
     args = parse_args()
     set_seed(SEED)
+
+    if args.plots_only:
+        plot_metrics_summary_from_csv()
+        return
 
     X_train, y_train, X_test, test_ids = load_data()
     all_records = []
